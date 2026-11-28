@@ -399,14 +399,6 @@ namespace Proje_2_Deneme
                 }
                 Console.SetCursorPosition(83, 14);
                 Console.Write("x:");
-                Console.SetCursorPosition(83, 15);
-                Console.Write("y:");
-                Console.SetCursorPosition(83, 16);
-                Console.Write("z:");
-                Console.SetCursorPosition(98, 10);
-                Console.Write("Piece:");
-                Console.SetCursorPosition(98, 11);
-                Console.Write("x:");
                 if (cursor_x_pos / 10 == 1)
                     Console.Write("+");
                 else
@@ -417,7 +409,7 @@ namespace Proje_2_Deneme
                     Console.Write("y");
                 else
                     Console.Write("z");
-                Console.SetCursorPosition(98, 12);
+                Console.SetCursorPosition(83, 15);
                 Console.Write("y:");
                 if (cursor_y_pos / 10 == 1)
                     Console.Write("+");
@@ -429,7 +421,7 @@ namespace Proje_2_Deneme
                     Console.Write("y");
                 else
                     Console.Write("z");
-                Console.SetCursorPosition(98, 13);
+                Console.SetCursorPosition(83, 16);
                 Console.Write("z:");
                 if (cursor_z_pos / 10 == 1)
                     Console.Write("+");
@@ -441,6 +433,14 @@ namespace Proje_2_Deneme
                     Console.Write("y");
                 else
                     Console.Write("z");
+                Console.SetCursorPosition(98, 10);
+                Console.Write("Piece:");
+                Console.SetCursorPosition(98, 11);
+                Console.Write("x:");
+                Console.SetCursorPosition(98, 12);
+                Console.Write("y:");
+                Console.SetCursorPosition(98, 13);
+                Console.Write("z:");
                 Console.SetCursorPosition(98, 14);
                 Console.Write("coll:");
                 Console.SetCursorPosition(98, 15);
