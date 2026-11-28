@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
 using System.Dynamic;
@@ -35,56 +36,51 @@ namespace Proje_2_Deneme
                 { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
             };
             int[,,] cursor_in_board = new int[5, 5, 5];
-            int[,,] piece1 = new int[,,]
+            string yol1 = @"C:\Users\Lenovo\Desktop\Proje2Dosyaları\pieces1.txt";
+            string[] satirlar1 = File.ReadAllLines(yol1);
+            int satirSayisi = satirlar1.Length;
+            int dortBoyut = (satirSayisi + 1) / 5;
+            int[,,,] pieces = new int[dortBoyut, 3, 3, 3];
+            for (int a = 0; a < dortBoyut; a++)
             {
-                { { 0, 0, 0 }, { 1, 0, 0 }, { 1, 1, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] piece2 = new int[,,]
+                for (int y = 0; y < 3; y++)
+                {
+                    string okunanSatir = satirlar1[5 * a + 1 + y];
+                    int okunanHarf = 0;
+                    for (int x = 0; x < 3; x++)
+                    {
+                        for (int z = 0; z < 3; z++)
+                        {
+                            if (okunanSatir[okunanHarf] == 'X')
+                                pieces[a, x, y, z] = a + 1;
+                            else
+                                pieces[a, x, y, z] = 0;
+                            okunanHarf++;
+                        }
+                        okunanHarf++;
+                    }
+                }
+            }
+            string yol2 = @"C:\Users\Lenovo\Desktop\Proje2Dosyaları\puzzle1.txt";
+            string[] satirlar2 = File.ReadAllLines(yol2);
+            int[,,] puzzle = new int[5, 5, 5];
+            for (int y = 0; y < 5; y++)
             {
-                { { 0, 0, 0 }, { 2, 0, 0 }, { 2, 2, 2 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] piece3 = new int[,,]
-            {
-                { { 0, 0, 0 }, { 0, 3, 0 }, { 3, 3, 3 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] piece4 = new int[,,]
-            {
-                { { 0, 0, 0 }, { 0, 4, 4 }, { 4, 4, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] piece5 = new int[,,]
-            {
-                { { 0, 0, 0 }, { 5, 0, 0 }, { 5, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 5, 5, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] piece6 = new int[,,]
-            {
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 6, 6, 0 } },
-                { { 0, 0, 0 }, { 6, 0, 0 }, { 6, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] piece7 = new int[,,]
-            {
-                { { 0, 0, 0 }, { 7, 0, 0 }, { 7, 7, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 7, 0, 0 } },
-                { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }
-            };
-            int[,,] puzzle = new int[,,]
-            {
-                { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 1, 1, 1, 0, 0 }, { 1, 1, 1, 0, 0 } }, // Ön Yüz
-                { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0 }, { 1, 1, 1, 0, 0 } }, // İkinci Yüz
-                { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0 }, { 1, 1, 1, 0, 0 } }, // Üçüncü Yüz
-                { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0 }, { 1, 1, 1, 0, 0 } }, // Dördüncü Yüz
-                { { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0 }, { 1, 1, 1, 0, 0 }, { 1, 1, 1, 0, 0 } } // Arka Yüz
-            };
+                string okunanSatir = satirlar2[y];
+                int harfSirasi = 0;
+                for (int x = 0; x < 5; x++)
+                {
+                    for (int z = 0; z < 5; z++)
+                    {
+                        if (okunanSatir[harfSirasi] == 'X')
+                            puzzle[x, y, z] = 1;
+                        else
+                            puzzle[x, y, z] = 0;
+                        harfSirasi++;
+                    }
+                    harfSirasi++;
+                }
+            }
             int[,,] board_rotate = new int[5, 5, 5];
             int[,,] puzzle_rotate = new int[5, 5, 5];
             int[,,] cursor_rotate = new int[3, 3, 3];
@@ -819,7 +815,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece1[i, j, k];
+                                            cursor[i, j, k] = pieces[0, i, j, k];
                                         }
                                     }
                                 }
@@ -831,7 +827,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece2[i, j, k];
+                                            cursor[i, j, k] = pieces[1, i, j, k];
                                         }
                                     }
                                 }
@@ -843,7 +839,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece3[i, j, k];
+                                            cursor[i, j, k] = pieces[2, i, j, k];
                                         }
                                     }
                                 }
@@ -855,7 +851,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece4[i, j, k];
+                                            cursor[i, j, k] = pieces[3, i, j, k];
                                         }
                                     }
                                 }
@@ -867,7 +863,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece5[i, j, k];
+                                            cursor[i, j, k] = pieces[4, i, j, k];
                                         }
                                     }
                                 }
@@ -879,7 +875,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece6[i, j, k];
+                                            cursor[i, j, k] = pieces[5, i, j, k];
                                         }
                                     }
                                 }
@@ -891,7 +887,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece7[i, j, k];
+                                            cursor[i, j, k] = pieces[6, i, j, k];
                                         }
                                     }
                                 }
@@ -911,7 +907,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece1[i, j, k];
+                                            cursor[i, j, k] = pieces[0, i, j, k];
                                         }
                                     }
                                 }
@@ -923,7 +919,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece2[i, j, k];
+                                            cursor[i, j, k] = pieces[1, i, j, k];
                                         }
                                     }
                                 }
@@ -935,7 +931,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece3[i, j, k];
+                                            cursor[i, j, k] = pieces[2, i, j, k];
                                         }
                                     }
                                 }
@@ -947,7 +943,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece4[i, j, k];
+                                            cursor[i, j, k] = pieces[3, i, j, k];
                                         }
                                     }
                                 }
@@ -959,7 +955,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece5[i, j, k];
+                                            cursor[i, j, k] = pieces[4, i, j, k];
                                         }
                                     }
                                 }
@@ -971,7 +967,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece6[i, j, k];
+                                            cursor[i, j, k] = pieces[5, i, j, k];
                                         }
                                     }
                                 }
@@ -983,7 +979,7 @@ namespace Proje_2_Deneme
                                     {
                                         for (int k = 0; k < cursor.GetLength(2); k++)
                                         {
-                                            cursor[i, j, k] = piece7[i, j, k];
+                                            cursor[i, j, k] = pieces[6, i, j, k];
                                         }
                                     }
                                 }
