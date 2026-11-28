@@ -208,6 +208,42 @@ namespace Proje_2_Deneme
                         Console.SetCursorPosition(44 + i * 7, j + 1);
                     }
                 }
+                Console.SetCursorPosition(44, 6);
+                Console.Write("x:");
+                if (board_x_pos / 10 == 1)
+                    Console.Write("+");
+                else
+                    Console.Write("-");
+                if (board_x_pos % 10 == 1)
+                    Console.Write("x");
+                else if (board_x_pos % 10 == 2)
+                    Console.Write("y");
+                else
+                    Console.Write("z");
+                Console.SetCursorPosition(44, 7);
+                Console.Write("y:");
+                if (board_y_pos / 10 == 1)
+                    Console.Write("+");
+                else
+                    Console.Write("-");
+                if (board_y_pos % 10 == 1)
+                    Console.Write("x");
+                else if (board_y_pos % 10 == 2)
+                    Console.Write("y");
+                else
+                    Console.Write("z");
+                Console.SetCursorPosition(44, 8);
+                Console.Write("z:");
+                if (board_z_pos / 10 == 1)
+                    Console.Write("+");
+                else
+                    Console.Write("-");
+                if (board_z_pos % 10 == 1)
+                    Console.Write("x");
+                else if (board_z_pos % 10 == 2)
+                    Console.Write("y");
+                else
+                    Console.Write("z");
                 Console.SetCursorPosition(0, 26);
                 Console.Write("------------------------------------------------------------------------------------------------------------------------");
 
@@ -307,6 +343,42 @@ namespace Proje_2_Deneme
                         Console.SetCursorPosition(44 + i * 7, j + 28);
                     }
                 }
+                Console.SetCursorPosition(44, 33);
+                Console.Write("x:");
+                if (puzzle_x_pos / 10 == 1)
+                    Console.Write("+");
+                else
+                    Console.Write("-");
+                if (puzzle_x_pos % 10 == 1)
+                    Console.Write("x");
+                else if (puzzle_x_pos % 10 == 2)
+                    Console.Write("y");
+                else
+                    Console.Write("z");
+                Console.SetCursorPosition(44, 34);
+                Console.Write("y:");
+                if (puzzle_y_pos / 10 == 1)
+                    Console.Write("+");
+                else
+                    Console.Write("-");
+                if (puzzle_y_pos % 10 == 1)
+                    Console.Write("x");
+                else if (puzzle_y_pos % 10 == 2)
+                    Console.Write("y");
+                else
+                    Console.Write("z");
+                Console.SetCursorPosition(44, 35);
+                Console.Write("z:");
+                if (puzzle_z_pos / 10 == 1)
+                    Console.Write("+");
+                else
+                    Console.Write("-");
+                if (puzzle_z_pos % 10 == 1)
+                    Console.Write("x");
+                else if (puzzle_z_pos % 10 == 2)
+                    Console.Write("y");
+                else
+                    Console.Write("z");
 
                 //-------------------------------------------------
                 // Cursor Yazdırma
@@ -546,6 +618,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (board_x_pos % 10 == 2)
+                            leftmove(ref board_y_pos, ref board_z_pos);
+                        else if (board_y_pos % 10 == 2)
+                            leftmove(ref board_x_pos, ref board_z_pos);
+                        else
+                            leftmove(ref board_x_pos, ref board_y_pos);
                         break;
                     case ConsoleKey.R: // Board'ın ön yüzünü sağa döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -558,6 +636,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (board_x_pos % 10 == 2)
+                            rightmove(ref board_y_pos, ref board_z_pos);
+                        else if (board_y_pos % 10 == 2)
+                            rightmove(ref board_x_pos, ref board_z_pos);
+                        else
+                            rightmove(ref board_x_pos, ref board_y_pos);
                         break;
                     case ConsoleKey.T: // Board'ın ön yüzünü yukarıya döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -570,6 +654,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (board_x_pos % 10 == 1)
+                            upmove(ref board_y_pos, ref board_z_pos);
+                        else if (board_y_pos % 10 == 1)
+                            upmove(ref board_x_pos, ref board_z_pos);
+                        else
+                            upmove(ref board_x_pos, ref board_y_pos);
                         break;
                     case ConsoleKey.G: // Board'ın ön yüzünü aşağıya döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -582,6 +672,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (board_x_pos % 10 == 1)
+                            downmove(ref board_y_pos, ref board_z_pos);
+                        else if (board_y_pos % 10 == 1)
+                            downmove(ref board_x_pos, ref board_z_pos);
+                        else
+                            downmove(ref board_x_pos, ref board_y_pos);
                         break;
                     case ConsoleKey.F: // Board'ın ön yüzünü saat yönünün tersine döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -594,6 +690,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (board_x_pos % 10 == 3)
+                            countermove(ref board_y_pos, ref board_z_pos);
+                        else if (board_y_pos % 10 == 3)
+                            countermove(ref board_x_pos, ref board_z_pos);
+                        else
+                            countermove(ref board_x_pos, ref board_y_pos);
                         break;
                     case ConsoleKey.H: // Board'ın ön yüzünü saat yönünde döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -606,6 +708,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (board_x_pos % 10 == 3)
+                            clockmove(ref board_y_pos, ref board_z_pos);
+                        else if (board_y_pos % 10 == 3)
+                            clockmove(ref board_x_pos, ref board_z_pos);
+                        else
+                            clockmove(ref board_x_pos, ref board_y_pos);
                         break;
 
                     //-------------------------------------------------
@@ -623,6 +731,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (puzzle_x_pos % 10 == 2)
+                            leftmove(ref puzzle_y_pos, ref puzzle_z_pos);
+                        else if (puzzle_y_pos % 10 == 2)
+                            leftmove(ref puzzle_x_pos, ref puzzle_z_pos);
+                        else
+                            leftmove(ref puzzle_x_pos, ref puzzle_y_pos);
                         break;
                     case ConsoleKey.Q: // Puzzle'ın ön yüzünü sağa döndürme
                         for (int i = 0; i < puzzle.GetLength(0); i++)
@@ -635,6 +749,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (puzzle_x_pos % 10 == 2)
+                            rightmove(ref puzzle_y_pos, ref puzzle_z_pos);
+                        else if (puzzle_y_pos % 10 == 2)
+                            rightmove(ref puzzle_x_pos, ref puzzle_z_pos);
+                        else
+                            rightmove(ref puzzle_x_pos, ref puzzle_y_pos);
                         break;
                     case ConsoleKey.W: // Puzzle'ın ön yüzünü yukarıya döndürme
                         for (int i = 0; i < puzzle.GetLength(0); i++)
@@ -647,6 +767,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (puzzle_x_pos % 10 == 1)
+                            upmove(ref puzzle_y_pos, ref puzzle_z_pos);
+                        else if (puzzle_y_pos % 10 == 1)
+                            upmove(ref puzzle_x_pos, ref puzzle_z_pos);
+                        else
+                            upmove(ref puzzle_x_pos, ref puzzle_y_pos);
                         break;
                     case ConsoleKey.S: // Puzzle'ın ön yüzünü aşağıya döndürme
                         for (int i = 0; i < puzzle.GetLength(0); i++)
@@ -659,6 +785,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (puzzle_x_pos % 10 == 1)
+                            downmove(ref puzzle_y_pos, ref puzzle_z_pos);
+                        else if (puzzle_y_pos % 10 == 1)
+                            downmove(ref puzzle_x_pos, ref puzzle_z_pos);
+                        else
+                            downmove(ref puzzle_x_pos, ref puzzle_y_pos);
                         break;
                     case ConsoleKey.A: // Puzzle'ın ön yüzünü saat yönünün tersine döndürme
                         for (int i = 0; i < puzzle.GetLength(0); i++)
@@ -671,6 +803,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (puzzle_x_pos % 10 == 3)
+                            countermove(ref puzzle_y_pos, ref puzzle_z_pos);
+                        else if (puzzle_y_pos % 10 == 3)
+                            countermove(ref puzzle_x_pos, ref puzzle_z_pos);
+                        else
+                            countermove(ref puzzle_x_pos, ref puzzle_y_pos);
                         break;
                     case ConsoleKey.D: // Puzzle'ın ön yüzünü saat yönünde döndürme
                         for (int i = 0; i < puzzle.GetLength(0); i++)
@@ -683,6 +821,12 @@ namespace Proje_2_Deneme
                                 }
                             }
                         }
+                        if (puzzle_x_pos % 10 == 3)
+                            clockmove(ref puzzle_y_pos, ref puzzle_z_pos);
+                        else if (puzzle_y_pos % 10 == 3)
+                            clockmove(ref puzzle_x_pos, ref puzzle_z_pos);
+                        else
+                            clockmove(ref puzzle_x_pos, ref puzzle_y_pos);
                         break;
 
                     //-------------------------------------------------
@@ -701,11 +845,11 @@ namespace Proje_2_Deneme
                             }
                         }
                         if (cursor_x_pos % 10 == 2)
-                            cursorleftmove(ref cursor_y_pos, ref cursor_z_pos);
+                            leftmove(ref cursor_y_pos, ref cursor_z_pos);
                         else if (cursor_y_pos % 10 == 2)
-                            cursorleftmove(ref cursor_x_pos, ref cursor_z_pos);
+                            leftmove(ref cursor_x_pos, ref cursor_z_pos);
                         else
-                            cursorleftmove(ref cursor_x_pos, ref cursor_y_pos);
+                            leftmove(ref cursor_x_pos, ref cursor_y_pos);
                         break;
                     case ConsoleKey.Z: // Cursor'ın ön yüzünü sağa döndürme
                         for (int i = 0; i < cursor.GetLength(0); i++)
@@ -719,11 +863,11 @@ namespace Proje_2_Deneme
                             }
                         }
                         if (cursor_x_pos % 10 == 2)
-                            cursorrightmove(ref cursor_y_pos, ref cursor_z_pos);
+                            rightmove(ref cursor_y_pos, ref cursor_z_pos);
                         else if (cursor_y_pos % 10 == 2)
-                            cursorrightmove(ref cursor_x_pos, ref cursor_z_pos);
+                            rightmove(ref cursor_x_pos, ref cursor_z_pos);
                         else
-                            cursorrightmove(ref cursor_x_pos, ref cursor_y_pos);
+                            rightmove(ref cursor_x_pos, ref cursor_y_pos);
                         break;
                     case ConsoleKey.X: // Cursor'ın ön yüzünü yukarıya döndürme
                         for (int i = 0; i < cursor.GetLength(0); i++)
@@ -737,11 +881,11 @@ namespace Proje_2_Deneme
                             }
                         }
                         if (cursor_x_pos % 10 == 1)
-                            cursorupmove(ref cursor_y_pos, ref cursor_z_pos);
+                            upmove(ref cursor_y_pos, ref cursor_z_pos);
                         else if (cursor_y_pos % 10 == 1)
-                            cursorupmove(ref cursor_x_pos, ref cursor_z_pos);
+                            upmove(ref cursor_x_pos, ref cursor_z_pos);
                         else
-                            cursorupmove(ref cursor_x_pos, ref cursor_y_pos);
+                            upmove(ref cursor_x_pos, ref cursor_y_pos);
                         break;
                     case ConsoleKey.B: // Cursor'ın ön yüzünü aşağıya döndürme
                         for (int i = 0; i < cursor.GetLength(0); i++)
@@ -755,11 +899,11 @@ namespace Proje_2_Deneme
                             }
                         }
                         if (cursor_x_pos % 10 == 1)
-                            cursordownmove(ref cursor_y_pos, ref cursor_z_pos);
+                            downmove(ref cursor_y_pos, ref cursor_z_pos);
                         else if (cursor_y_pos % 10 == 1)
-                            cursordownmove(ref cursor_x_pos, ref cursor_z_pos);
+                            downmove(ref cursor_x_pos, ref cursor_z_pos);
                         else
-                            cursordownmove(ref cursor_x_pos, ref cursor_y_pos);
+                            downmove(ref cursor_x_pos, ref cursor_y_pos);
                         break;
                     case ConsoleKey.V: // Cursor'ın ön yüzünü saat yönünün tersine döndürme
                         for (int i = 0; i < cursor.GetLength(0); i++)
@@ -773,11 +917,11 @@ namespace Proje_2_Deneme
                             }
                         }
                         if (cursor_x_pos % 10 == 3)
-                            cursorcountermove(ref cursor_y_pos, ref cursor_z_pos);
+                            countermove(ref cursor_y_pos, ref cursor_z_pos);
                         else if (cursor_y_pos % 10 == 3)
-                            cursorcountermove(ref cursor_x_pos, ref cursor_z_pos);
+                            countermove(ref cursor_x_pos, ref cursor_z_pos);
                         else
-                            cursorcountermove(ref cursor_x_pos, ref cursor_y_pos);
+                            countermove(ref cursor_x_pos, ref cursor_y_pos);
                         break;
                     case ConsoleKey.N: // Cursor'ın ön yüzünü saat yönünde döndürme
                         for (int i = 0; i < cursor.GetLength(0); i++)
@@ -791,11 +935,11 @@ namespace Proje_2_Deneme
                             }
                         }
                         if (cursor_x_pos % 10 == 3)
-                            cursorclockmove(ref cursor_y_pos, ref cursor_z_pos);
+                            clockmove(ref cursor_y_pos, ref cursor_z_pos);
                         else if (cursor_y_pos % 10 == 3)
-                            cursorclockmove(ref cursor_x_pos, ref cursor_z_pos);
+                            clockmove(ref cursor_x_pos, ref cursor_z_pos);
                         else
-                            cursorclockmove(ref cursor_x_pos, ref cursor_y_pos);
+                            clockmove(ref cursor_x_pos, ref cursor_y_pos);
                         break;
 
                     //-------------------------------------------------
@@ -991,7 +1135,7 @@ namespace Proje_2_Deneme
             }
             Console.ReadLine();
         }
-        static void cursorupmove(ref int a, ref int b)
+        static void upmove(ref int a, ref int b)
         {
             if (a % 10 == 2)
             {
@@ -1012,7 +1156,7 @@ namespace Proje_2_Deneme
                     a = a + 10;
             }
         }
-        static void cursordownmove(ref int a, ref int b)
+        static void downmove(ref int a, ref int b)
         {
             if (a % 10 == 2)
             {
@@ -1033,7 +1177,7 @@ namespace Proje_2_Deneme
                     b = b + 10;
             }
         }
-        static void cursorleftmove(ref int a, ref int b)
+        static void leftmove(ref int a, ref int b)
         {
             if (a % 10 == 1)
             {
@@ -1054,7 +1198,7 @@ namespace Proje_2_Deneme
                     b = b + 10;
             }
         }
-        static void cursorrightmove(ref int a, ref int b)
+        static void rightmove(ref int a, ref int b)
         {
             if (a % 10 == 1)
             {
@@ -1075,7 +1219,7 @@ namespace Proje_2_Deneme
                     a = a + 10;
             }
         }
-        static void cursorclockmove(ref int a, ref int b)
+        static void clockmove(ref int a, ref int b)
         {
             if (a % 10 == 1)
             {
@@ -1096,7 +1240,7 @@ namespace Proje_2_Deneme
                     b = b + 10;
             }
         }
-        static void cursorcountermove(ref int a, ref int b)
+        static void countermove(ref int a, ref int b)
         {
             if (a % 10 == 1)
             {
