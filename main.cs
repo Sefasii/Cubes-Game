@@ -281,6 +281,8 @@ namespace Proje_2
                     Console.Write("y");
                 else
                     Console.Write("z");
+                Console.SetCursorPosition(52, 6);
+                Console.Write("Color: " + color);
                 Console.SetCursorPosition(0, 26);
                 Console.Write("------------------------------------------------------------------------------------------------------------------------");
 
@@ -1259,7 +1261,7 @@ namespace Proje_2
                             {
                                 for (int k = 0; k < board.GetLength(2); k++)
                                 {
-                                    if (board[i,j,k] == -1)
+                                    if (board[i, j, k] == -1)
                                         control = false;
                                 }
                             }
