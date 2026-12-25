@@ -28,6 +28,7 @@ namespace Proje_2
             int[,,] cursor_in_board = new int[5, 5, 5];
             int[,,] saved_board = new int[5, 5, 5];
             int[,,] hidden_board = new int[5, 5, 5];
+            int[,,] saved_hidden = new int[5, 5, 5];
             int[,,] board = new int[5, 5, 5];
             int[,,] cursor = new int[,,]
             {
@@ -81,6 +82,7 @@ namespace Proje_2
             int[,,] board_rotate = new int[5, 5, 5];
             int[,,] puzzle_rotate = new int[5, 5, 5];
             int[,,] cursor_rotate = new int[3, 3, 3];
+            int[,,] hidden_rotate = new int[5, 5, 5];
 
             //-------------------------------------------------
             // Oyunu Oynatma
@@ -92,7 +94,7 @@ namespace Proje_2
                 // Oyun Sonu Kontrolü
                 //-------------------------------------------------
 
-                bool control = true;
+                bool control = true, control1;
                 for (int i = 0; i < 5; i++)
                 {
                     for (int j = 0; j < 5; j++)
@@ -570,6 +572,21 @@ namespace Proje_2
                 Console.Write("Pieces:");
                 for (int i = 1; i <= dortBoyut; i++)
                 {
+                    control = false;
+                    for (int a = 0; a < hidden_board.GetLength(0); a++)
+                    {
+                        for (int b = 0; b < hidden_board.GetLength(1); b++)
+                        {
+                            for (int c = 0; c < hidden_board.GetLength(2); c++)
+                            {
+                                if (hidden_board[a,b,c] == i)
+                                {
+                                    Console.SetCursorPosition(111, 10 + i);
+                                    Console.Write("-");
+                                }
+                            }
+                        }
+                    }
                     Console.SetCursorPosition(112, 10 + i);
                     Console.Write(i + ":0");
                 }
@@ -589,6 +606,20 @@ namespace Proje_2
                 }
                 Console.SetCursorPosition(116, 10 + currentcursor);
                 Console.Write("<-");
+                control = false;
+                for (int i = 0; i < board.GetLength(0); i++)
+                {
+                    for (int j = 0; j < board.GetLength(1); j++)
+                    {
+                        for (int k = 0; k < board.GetLength(2); k++)
+                        {
+                            if (hidden_board[i, j, k] == currentcursor)
+                                control = true;
+                        }
+                    }
+                }
+                if (control == true)
+                    Console.Write("H");
 
                 //-------------------------------------------------
                 // Board'ı Yedekleme
@@ -636,6 +667,21 @@ namespace Proje_2
                 }
 
                 //-------------------------------------------------
+                // Hidden Board'ı Yedekleme
+                //-------------------------------------------------
+
+                for (int i = 0; i < hidden_board.GetLength(0); i++)
+                {
+                    for (int j = 0; j < hidden_board.GetLength(1); j++)
+                    {
+                        for (int k = 0; k < hidden_board.GetLength(2); k++)
+                        {
+                            hidden_rotate[i, j, k] = hidden_board[i, j, k];
+                        }
+                    }
+                }
+
+                //-------------------------------------------------
                 // Rotasyonlar
                 //-------------------------------------------------
 
@@ -657,12 +703,23 @@ namespace Proje_2
                                 }
                             }
                         }
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    hidden_board[4 - k, j, i] = hidden_rotate[i, j, k];
+                                }
+                            }
+                        }
                         if (board_x_pos % 10 == 2)
                             leftmove(ref board_y_pos, ref board_z_pos);
                         else if (board_y_pos % 10 == 2)
                             leftmove(ref board_x_pos, ref board_z_pos);
                         else
                             leftmove(ref board_x_pos, ref board_y_pos);
+                        //changingplaces(ref board, ref hidden_board, ref cursor_moves, ref dortBoyut);
                         break;
                     case ConsoleKey.R: // Board'ın ön yüzünü sağa döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -675,12 +732,23 @@ namespace Proje_2
                                 }
                             }
                         }
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    hidden_board[k, j, 4 - i] = hidden_rotate[i, j, k];
+                                }
+                            }
+                        }
                         if (board_x_pos % 10 == 2)
                             rightmove(ref board_y_pos, ref board_z_pos);
                         else if (board_y_pos % 10 == 2)
                             rightmove(ref board_x_pos, ref board_z_pos);
                         else
                             rightmove(ref board_x_pos, ref board_y_pos);
+                        //changingplaces(ref board, ref hidden_board, ref cursor_moves, ref dortBoyut);
                         break;
                     case ConsoleKey.T: // Board'ın ön yüzünü yukarıya döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -693,12 +761,23 @@ namespace Proje_2
                                 }
                             }
                         }
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    hidden_board[4 - j, i, k] = hidden_rotate[i, j, k];
+                                }
+                            }
+                        }
                         if (board_x_pos % 10 == 1)
                             upmove(ref board_y_pos, ref board_z_pos);
                         else if (board_y_pos % 10 == 1)
                             upmove(ref board_x_pos, ref board_z_pos);
                         else
                             upmove(ref board_x_pos, ref board_y_pos);
+                        //changingplaces(ref board, ref hidden_board, ref cursor_moves, ref dortBoyut);
                         break;
                     case ConsoleKey.G: // Board'ın ön yüzünü aşağıya döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -711,12 +790,23 @@ namespace Proje_2
                                 }
                             }
                         }
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    hidden_board[j, 4 - i, k] = hidden_rotate[i, j, k];
+                                }
+                            }
+                        }
                         if (board_x_pos % 10 == 1)
                             downmove(ref board_y_pos, ref board_z_pos);
                         else if (board_y_pos % 10 == 1)
                             downmove(ref board_x_pos, ref board_z_pos);
                         else
                             downmove(ref board_x_pos, ref board_y_pos);
+                        //changingplaces(ref board, ref hidden_board, ref cursor_moves, ref dortBoyut);
                         break;
                     case ConsoleKey.F: // Board'ın ön yüzünü saat yönünün tersine döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -729,12 +819,23 @@ namespace Proje_2
                                 }
                             }
                         }
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    hidden_board[i, 4 - k, j] = hidden_rotate[i, j, k];
+                                }
+                            }
+                        }
                         if (board_x_pos % 10 == 3)
                             countermove(ref board_y_pos, ref board_z_pos);
                         else if (board_y_pos % 10 == 3)
                             countermove(ref board_x_pos, ref board_z_pos);
                         else
                             countermove(ref board_x_pos, ref board_y_pos);
+                        //changingplaces(ref board, ref hidden_board, ref cursor_moves, ref dortBoyut);
                         break;
                     case ConsoleKey.H: // Board'ın ön yüzünü saat yönünde döndürme
                         for (int i = 0; i < board.GetLength(0); i++)
@@ -747,12 +848,23 @@ namespace Proje_2
                                 }
                             }
                         }
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    hidden_board[i, k, 4 - j] = hidden_rotate[i, j, k];
+                                }
+                            }
+                        }
                         if (board_x_pos % 10 == 3)
                             clockmove(ref board_y_pos, ref board_z_pos);
                         else if (board_y_pos % 10 == 3)
                             clockmove(ref board_x_pos, ref board_z_pos);
                         else
                             clockmove(ref board_x_pos, ref board_y_pos);
+                        //changingplaces(ref board, ref hidden_board, ref cursor_moves, ref dortBoyut);
                         break;
 
                     //-------------------------------------------------
@@ -1003,7 +1115,51 @@ namespace Proje_2
                     //-------------------------------------------------
 
                     case ConsoleKey.O:
+                        control = true;
+                        for (int i = 0; i < board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < board.GetLength(2); k++)
+                                {
+                                    if (saved_board[i, j, k] == currentcursor)
+                                        control = false;
+                                }
+                            }
+                        }
+                        if (control == true)
+                        {
+                            for (int i = 0; i < board.GetLength(0); i++)
+                            {
+                                for (int j = 0; j < board.GetLength(1); j++)
+                                {
+                                    for (int k = 0; k < board.GetLength(2); k++)
+                                    {
+                                        if (board[i, j, k] == currentcursor)
+                                            board[i, j, k] = 0;
+                                    }
+                                }
+                            }
+                        }
                         cursor_in_board = new int[5, 5, 5];
+                        control = false;
+                        for (int i = 0; i < board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < board.GetLength(2); k++)
+                                {
+                                    if (saved_board[i, j, k] == currentcursor || hidden_board[i, j, k] == currentcursor)
+                                        control = true;
+                                }
+                            }
+                        }
+                        if (control == false)
+                        {
+                            cursor_moves[currentcursor - 1, 0] = 0;
+                            cursor_moves[currentcursor - 1, 1] = 0;
+                            cursor_moves[currentcursor - 1, 2] = 0;
+                        }
                         cursor_x_pos = 11; cursor_y_pos = 12; cursor_z_pos = 13;
                         currentcursor--;
                         if (currentcursor == 0)
@@ -1095,9 +1251,54 @@ namespace Proje_2
                                 }
                                 break;
                         }
+                        //gettingcursor(ref hidden_board, ref board, ref cursor_in_board, ref cursor, ref currentcursor);
                         break;
                     case ConsoleKey.K:
+                        control = true;
+                        for (int i = 0; i < board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < board.GetLength(2); k++)
+                                {
+                                    if (saved_board[i, j, k] == currentcursor)
+                                        control = false;
+                                }
+                            }
+                        }
+                        if (control == true)
+                        {
+                            for (int i = 0; i < board.GetLength(0); i++)
+                            {
+                                for (int j = 0; j < board.GetLength(1); j++)
+                                {
+                                    for (int k = 0; k < board.GetLength(2); k++)
+                                    {
+                                        if (board[i, j, k] == currentcursor)
+                                            board[i, j, k] = 0;
+                                    }
+                                }
+                            }
+                        }
                         cursor_in_board = new int[5, 5, 5];
+                        control = false;
+                        for (int i = 0; i < board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < board.GetLength(2); k++)
+                                {
+                                    if (saved_board[i, j, k] == currentcursor || hidden_board[i, j, k] == currentcursor)
+                                        control = true;
+                                }
+                            }
+                        }
+                        if (control == false)
+                        {
+                            cursor_moves[currentcursor - 1, 0] = 0;
+                            cursor_moves[currentcursor - 1, 1] = 0;
+                            cursor_moves[currentcursor - 1, 2] = 0;
+                        }
                         cursor_x_pos = 11; cursor_y_pos = 12; cursor_z_pos = 13;
                         currentcursor++;
                         if (currentcursor == dortBoyut + 1)
@@ -1189,6 +1390,7 @@ namespace Proje_2
                                 }
                                 break;
                         }
+                        //gettingcursor(ref hidden_board, ref board, ref cursor_in_board, ref cursor, ref currentcursor);
                         break;
 
                     //-------------------------------------------------
@@ -1278,6 +1480,16 @@ namespace Proje_2
                                     }
                                 }
                             }
+                            for (int i = 0; i < board.GetLength(0); i++)
+                            {
+                                for (int j = 0; j < board.GetLength(1); j++)
+                                {
+                                    for (int k = 0; k < board.GetLength(2); k++)
+                                    {
+                                        saved_hidden[i, j, k] = hidden_board[i, j, k];
+                                    }
+                                }
+                            }
                             board_saved_poses[0] = board_x_pos;
                             board_saved_poses[1] = board_y_pos;
                             board_saved_poses[2] = board_z_pos;
@@ -1292,6 +1504,7 @@ namespace Proje_2
                                 {
                                     board[i, j, k] = saved_board[i, j, k];
                                     cursor_in_board[i, j, k] = 0;
+                                    hidden_board[i, j, k] = saved_hidden[i, j, k];
                                     cursor_moves[currentcursor - 1, 0] = 0;
                                     cursor_moves[currentcursor - 1, 1] = 0;
                                     cursor_moves[currentcursor - 1, 2] = 0;
@@ -1301,6 +1514,64 @@ namespace Proje_2
                                 }
                             }
                         }
+                        break;
+                    case ConsoleKey.NumPad1:
+                        control = true;
+                        for (int i = 0; i < cursor_in_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < cursor_in_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < cursor_in_board.GetLength(2); k++)
+                                {
+                                    if (cursor_in_board[i, j, k] != 0)
+                                        control = false;
+                                }
+                            }
+                        }
+                        control1 = true;
+                        for (int i = 0; i < hidden_board.GetLength(0); i++)
+                        {
+                            for (int j = 0; j < hidden_board.GetLength(1); j++)
+                            {
+                                for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                {
+                                    if (hidden_board[i, j, k] == currentcursor)
+                                        control1 = false;
+                                }
+                            }
+                        }
+                        if (control == false && control1 == true)
+                        {
+                            for (int i = 0; i < cursor_in_board.GetLength(0); i++)
+                            {
+                                for (int j = 0; j < cursor_in_board.GetLength(1); j++)
+                                {
+                                    for (int k = 0; k < cursor_in_board.GetLength(2); k++)
+                                    {
+                                        hidden_board[i, j, k] = cursor_in_board[i, j, k];
+                                    }
+                                }
+                            }
+                            cursor_in_board = new int[5, 5, 5];
+                            placinginboard(ref board, ref saved_board, ref cursor_in_board, ref collision);
+                        }
+                        else if (control1 == false)
+                        {
+                            for (int i = 0; i < hidden_board.GetLength(0); i++)
+                            {
+                                for (int j = 0; j < hidden_board.GetLength(1); j++)
+                                {
+                                    for (int k = 0; k < hidden_board.GetLength(2); k++)
+                                    {
+                                        cursor_in_board[i, j, k] = hidden_board[i, j, k];
+                                        if (hidden_board[i, j, k] == currentcursor)
+                                            hidden_board[i, j, k] = 0;
+                                    }
+                                }
+                            }
+                            placinginboard(ref board, ref saved_board, ref cursor_in_board, ref collision);
+                        }
+                        control = true;
                         break;
                     case ConsoleKey.P:
                         control = true;
@@ -1855,5 +2126,145 @@ namespace Proje_2
                 }
             }
         }
+        //static void changingplaces(ref int[,,] board, ref int[,,] hidden_board, ref int[,] cursor_moves, ref int dortBoyut)
+        //{
+        //    for (int a = 1; a <= dortBoyut; a++)
+        //    {
+        //        int originx = 4, originy = 0, originz = 4;
+        //        for (int i = 0; i < board.GetLength(0); i++)
+        //        {
+        //            for (int j = 0; j < board.GetLength(1); j++)
+        //            {
+        //                for (int k = 0; k < board.GetLength(2); k++)
+        //                {
+        //                    if (board[i, j, k] == a)
+        //                    {
+        //                        if (originx > i)
+        //                            originx = i;
+        //                        if (originy < j)
+        //                            originy = j;
+        //                        if (originz > k)
+        //                            originz = k;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        for (int i = 0; i < hidden_board.GetLength(0); i++)
+        //        {
+        //            for (int j = 0; j < hidden_board.GetLength(1); j++)
+        //            {
+        //                for (int k = 0; k < hidden_board.GetLength(2); k++)
+        //                {
+        //                    if (hidden_board[i, j, k] == a)
+        //                    {
+        //                        if (originx > i)
+        //                            originx = i;
+        //                        if (originy < j)
+        //                            originy = j;
+        //                        if (originz > k)
+        //                            originz = k;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        cursor_moves[a, 0] = originx;
+        //        cursor_moves[a, 1] = 4 - originy;
+        //        cursor_moves[a, 2] = originz;
+        //    }
+        //}
+        //static void gettingcursor(ref int[,,] hidden_board, ref int[,,] board, ref int[,,] cursor_in_board, ref int[,,] cursor, ref int currentcursor)
+        //{
+        //    int originx = 4, originy = 0, originz = 4;
+        //    bool control1 = true;
+        //    for (int i = 0; i < board.GetLength(0); i++)
+        //    {
+        //        for (int j = 0; j < board.GetLength(1); j++)
+        //        {
+        //            for (int k = 0; k < board.GetLength(2); k++)
+        //            {
+        //                if (board[i, j, k] == currentcursor)
+        //                    control1 = false;
+        //            }
+        //        }
+        //    }
+        //    if (control1 == false)
+        //    {
+        //        for (int i = 0; i < board.GetLength(0); i++)
+        //        {
+        //            for (int j = 0; j < board.GetLength(1); j++)
+        //            {
+        //                for (int k = 0; k < board.GetLength(2); k++)
+        //                {
+        //                    if (board[i, j, k] == currentcursor)
+        //                    {
+        //                        cursor_in_board[i, j, k] = board[i, j, k];
+        //                        if (originx > i)
+        //                            originx = i;
+        //                        if (originy < j)
+        //                            originy = j;
+        //                        if (originz > k)
+        //                            originz = k;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        for (int i = 0; i < cursor.GetLength(0); i++)
+        //        {
+        //            for (int j = 0; j < cursor.GetLength(1); j++)
+        //            {
+        //                for (int k = 0; k < cursor.GetLength(2); k++)
+        //                {
+        //                    if (cursor_in_board[originx + i, originy + j, originz + k] == currentcursor)
+        //                        cursor[i, j, k] = cursor_in_board[originx + i, originy + j, originz + k];
+        //                }
+        //            }
+        //        }
+        //    }
+        //    bool control2 = true;
+        //    for (int i = 0; i < hidden_board.GetLength(0); i++)
+        //    {
+        //        for (int j = 0; j < hidden_board.GetLength(1); j++)
+        //        {
+        //            for (int k = 0; k < hidden_board.GetLength(2); k++)
+        //            {
+        //                if (hidden_board[i, j, k] == currentcursor)
+        //                    control2 = false;
+        //            }
+        //        }
+        //    }
+        //    if (control2 == false)
+        //    {
+        //        for (int i = 0; i < hidden_board.GetLength(0); i++)
+        //        {
+        //            for (int j = 0; j < hidden_board.GetLength(1); j++)
+        //            {
+        //                for (int k = 0; k < hidden_board.GetLength(2); k++)
+        //                {
+        //                    if (hidden_board[i, j, k] == currentcursor)
+        //                    {
+        //                        cursor_in_board[i, j, k] = hidden_board[i, j, k];
+        //                        if (originx > i)
+        //                            originx = i;
+        //                        if (originy < j)
+        //                            originy = j;
+        //                        if (originz > k)
+        //                            originz = k;
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        for (int i = 0; i < cursor.GetLength(0); i++)
+        //        {
+        //            for (int j = 0; j < cursor.GetLength(1); j++)
+        //            {
+        //                for (int k = 0; k < cursor.GetLength(2); k++)
+        //                {
+        //                    if (hidden_board[originx + i, originy + j, originz + k] == currentcursor)
+        //                        cursor[i, j, k] = hidden_board[originx + i, originy + j, originz + k];
+        //                }
+        //            }
+        //        }
+        //    }
+        //}
     }
 }
